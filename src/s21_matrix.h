@@ -1,25 +1,23 @@
 #ifndef SRC_S21_MATRIX_H_
 #define SRC_S21_MATRIX_H_
 
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <math.h>
 
 #define SUCCESS 1
 #define FAILURE 0
 
-typedef struct matrix_struct
-{
-    double **matrix;
-    int rows;
-    int columns;
+typedef struct matrix_struct {
+  double **matrix;
+  int rows;
+  int columns;
 } matrix_t;
 
-typedef enum
-{
-    OK = 0,
-    INCORRECT_MATRIX_ERROR = 1,
-    CALCULATION_ERROR = 2
+typedef enum {
+  OK = 0,
+  INCORRECT_MATRIX_ERROR = 1,
+  CALCULATION_ERROR = 2
 } s21_matrix_result;
 
 int s21_create_matrix(int rows, int columns, matrix_t *result);
@@ -36,4 +34,7 @@ int s21_calc_complements(matrix_t *A, matrix_t *result);
 int s21_determinant(matrix_t *A, double *result);
 int s21_inverse_matrix(matrix_t *A, matrix_t *result);
 
-#endif // SRC_S21_MATRIX_H_
+// Helper functions
+int is_valid_matrix_struct(matrix_t *A);
+
+#endif  // SRC_S21_MATRIX_H_
