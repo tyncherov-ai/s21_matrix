@@ -29,10 +29,15 @@ void print_matrix(matrix_t *A)
 int main()
 {
     matrix_t a;
+    matrix_t b;
 
     s21_create_matrix(5, 8, &a);
-    s21_remove_matrix(&a);
-    print_matrix(&a);
+    s21_create_matrix(5, 8, &b);
+    a.matrix[3][4] = 1.0;
+    int res = s21_eq_matrix(&a, &b);
+    printf("Matrix equality result: %d\n", res);
+    // s21_remove_matrix(&a);
+    // print_matrix(&a);
 
     return 0;
 }
