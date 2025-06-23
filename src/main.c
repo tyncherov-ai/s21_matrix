@@ -3,16 +3,6 @@
 #include "s21_matrix.h"
 
 void print_matrix(matrix_t *A) {
-  if (A == NULL || A->matrix == NULL) {
-    printf("Matrix is NULL or not initialized.\n");
-    return;
-  }
-  if (A->rows <= 0 || A->columns <= 0) {
-    printf("Matrix has invalid dimensions (rows: %d, columns: %d).\n", A->rows,
-           A->columns);
-    return;
-  }
-
   printf("Matrix (%d rows, %d columns):\n", A->rows, A->columns);
   for (int i = 0; i < A->rows; i++) {
     for (int j = 0; j < A->columns; j++) {
@@ -26,17 +16,34 @@ void print_matrix(matrix_t *A) {
 }
 
 int main() {
-  matrix_t a;
-  matrix_t b;
+  matrix_t A;
+  matrix_t B;
+  matrix_t res;
 
-  s21_create_matrix(5, 8, &a);
-  s21_create_matrix(5, 8, &b);
-  a.matrix[3][4] = 1.0;
-  b.matrix[3][4] = 1.0;
-  int res = s21_eq_matrix(&a, &b);
-  printf("Matrix equality result: %d\n", res);
+  s21_create_matrix(2, 3, &A);
+  A.matrix[0][0] = 1;
+  A.matrix[0][1] = 2;
+  A.matrix[0][2] = 3;
+  A.matrix[1][0] = 4;
+  A.matrix[1][1] = 5;
+  A.matrix[1][2] = 6;
+
+  s21_create_matrix(3, 2, &B);
+  B.matrix[0][0] = 7;
+  B.matrix[0][1] = 8;
+  B.matrix[1][0] = 9;
+  B.matrix[1][1] = 10;
+  B.matrix[2][0] = 11;
+  B.matrix[2][1] = 12;
+
+  s21_mult_matrix(&A, &B, &res);
+
+  //  int res = s21_eq_matrix(&a, &b);
+  //  printf("Matrix equality result: %d\n", res);
   // s21_remove_matrix(&a);
-  // print_matrix(&a);
+  // s21_remove_matrix(&a);
+
+  print_matrix(&res);
 
   return 0;
 }
