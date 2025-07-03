@@ -1,4 +1,4 @@
-#include "s21_matrix.h"
+#include "../s21_matrix.h"
 
 int s21_calc_complements(matrix_t *A, matrix_t *result) {
   s21_matrix_result status = OK;

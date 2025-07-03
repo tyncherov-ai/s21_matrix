@@ -1,4 +1,4 @@
-#include "s21_matrix.h"
+#include "../s21_matrix.h"
 
 int s21_eq_matrix(matrix_t *A, matrix_t *B) {
   int status = SUCCESS;
@@ -19,11 +19,4 @@ int s21_eq_matrix(matrix_t *A, matrix_t *B) {
   }
 
   return status;
-}
-
-int is_valid_matrix_struct(matrix_t *A) {
-  if (A == NULL || A->matrix == NULL || A->rows <= 0 || A->columns <= 0) {
-    return 0;
-  }
-  return 1;
 }

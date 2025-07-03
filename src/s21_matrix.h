@@ -38,5 +38,8 @@ int s21_inverse_matrix(matrix_t *A, matrix_t *result);
 int is_valid_matrix_struct(matrix_t *A);
 void get_minor_matrix(matrix_t *A, int row_to_skip, int col_to_skip,
                       matrix_t *minor);
+void s21_initialize_matrix(matrix_t *A, double start_value,
+                           double iteration_step);
+void print_matrix(matrix_t *A);
 
 #endif  // SRC_S21_MATRIX_H_

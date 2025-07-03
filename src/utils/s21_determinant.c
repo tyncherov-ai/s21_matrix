@@ -1,4 +1,4 @@
-#include "s21_matrix.h"
+#include "../s21_matrix.h"
 
 int s21_determinant(matrix_t *A, double *result) {
   s21_matrix_result status = OK;
@@ -40,21 +40,4 @@ int s21_determinant(matrix_t *A, double *result) {
     }
   }
   return status;
-}
-
-void get_minor_matrix(matrix_t *A, int row_to_skip, int col_to_skip,
-                      matrix_t *minor) {
-  int minor_row = 0;
-  for (int i = 0; i < A->rows; i++) {
-    if (i == row_to_skip) continue;
-
-    int minor_col = 0;
-    for (int j = 0; j < A->columns; j++) {
-      if (j == col_to_skip) continue;
-
-      minor->matrix[minor_row][minor_col] = A->matrix[i][j];
-      minor_col++;
-    }
-    minor_row++;
-  }
 }
