@@ -20,13 +20,16 @@ int main() {
   matrix_t B;
   matrix_t res;
 
-  s21_create_matrix(2, 3, &A);
-  A.matrix[0][0] = 1;
-  A.matrix[0][1] = 2;
-  A.matrix[0][2] = 3;
-  A.matrix[1][0] = 4;
-  A.matrix[1][1] = 5;
-  A.matrix[1][2] = 6;
+  s21_create_matrix(3, 3, &A);
+  A.matrix[0][0] = 2;
+  A.matrix[0][1] = 5;
+  A.matrix[0][2] = 7;
+  A.matrix[1][0] = 6;
+  A.matrix[1][1] = 3;
+  A.matrix[1][2] = 4;
+  A.matrix[2][0] = 5;
+  A.matrix[2][1] = -2;
+  A.matrix[2][2] = -3;
 
   s21_create_matrix(3, 2, &B);
   B.matrix[0][0] = 7;
@@ -36,14 +39,17 @@ int main() {
   B.matrix[2][0] = 11;
   B.matrix[2][1] = 12;
 
-  s21_mult_matrix(&A, &B, &res);
+  // s21_mult_matrix(&A, &B, &res);
+  s21_inverse_matrix(&A, &res);
 
   //  int res = s21_eq_matrix(&a, &b);
   //  printf("Matrix equality result: %d\n", res);
   // s21_remove_matrix(&a);
   // s21_remove_matrix(&a);
 
+  print_matrix(&A);
   print_matrix(&res);
+  // printf("Determinant: %.2f\n", res);
 
   return 0;
 }
