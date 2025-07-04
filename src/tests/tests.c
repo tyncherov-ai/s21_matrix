@@ -1,5 +1,3 @@
-/* created by sheritsh // Oleg Polovinko ※ School 21, Kzn */
-
 #include "tests.h"
 
 /*  TEST OPTIONS */
@@ -16,7 +14,6 @@ void *__wrap_calloc(size_t n, size_t size) {
   return __real_calloc(n, size);
 }
 
-// Вспомогательная функция для сброса счетчиков перед каждым тестом
 void setup(void) {
   calloc_counter = 0;
   calloc_fail_on = 0;
